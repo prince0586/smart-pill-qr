@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Pill QR - Paracetamol 500mg</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffffff;
+    }
+    h1 {
+      margin: 1rem 0;
+      font-size: 1.5rem;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #d62828;
+    }
+    model-viewer {
+      width: 300px;
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <model-viewer src="pill.glb" alt="3D Pill" auto-rotate camera-controls></model-viewer>
+  <h1>Paracetamol 500mg</h1>
+  <button onclick="speakDosage()">Speak Dosage</button>
+
+  <script>
+    function speakDosage() {
+      const msg = new SpeechSynthesisUtterance(
+        "This is Paracetamol 500 milligrams. Take one tablet every 6 hours. Do not exceed 4 tablets in a day."
+      );
+      msg.lang = "en-US";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(msg);
+    }
+  </script>
+</body>
+</html>
